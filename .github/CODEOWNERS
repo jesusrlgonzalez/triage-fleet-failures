@@ -1,0 +1,9 @@
+# Every change is reviewed by the maintainer; frozen scientific evidence is listed explicitly.
+*                          @jesusrlgonzalez
+/data/raw/                 @jesusrlgonzalez
+/artifacts/                @jesusrlgonzalez
+/reports/final/            @jesusrlgonzalez
+/reports/tuning/           @jesusrlgonzalez
+/src/aps_intel/data.py     @jesusrlgonzalez
+/src/aps_intel/final.py    @jesusrlgonzalez
+/.github/workflows/        @jesusrlgonzalez
