@@ -4,6 +4,8 @@
 
 **[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Project page](https://jesusrlgonzalez.github.io/aps-failure-intelligence/)**
 
+> **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/que-camiones-reviso-primero/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
+
 [![CI](https://github.com/jesusrlgonzalez/aps-failure-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/jesusrlgonzalez/aps-failure-intelligence/actions/workflows/ci.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green)
 
