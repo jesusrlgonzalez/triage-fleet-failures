@@ -4,6 +4,8 @@
 
 **[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/aps-failure-intelligence/)**
 
+> **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/que-camiones-reviso-primero/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
+
 **Pregunta.** ¿Qué camiones deben ir al taller a revisar el sistema de presión de aire (APS), si una falla no detectada cuesta 500 y una revisión innecesaria cuesta 10? Son los costos oficiales que Scania publicó con los datos.
 
 **Alcance.** Conjunto de datos público APS de Scania (UCI, 2016): el resultado es una comparación con datos públicos, no una prueba en una flota en operación, y los costos son unidades abstractas del reto, no dinero. La retrospectiva semanal de la demo usa una flota **simulada**. Ningún modelo opera en un cliente.
