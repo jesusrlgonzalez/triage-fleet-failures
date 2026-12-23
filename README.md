@@ -1,10 +1,49 @@
-# APS failure intelligence: cost-sensitive workshop triage for Scania trucks
+# Triage: which trucks do I check first?
 
-*English · [Español](README.es.md)*
+*English · [Español](README.es.md) · [Deutsch](README.de.md)*
 
-**[Live demo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Project page](https://jesusrlgonzalez.github.io/triage-fleet-failures/)**
+**[Try it](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Project page](https://jesusrlgonzalez.github.io/triage-fleet-failures/)**
 
-> **Do you have this problem?** This repository is an open sample of the method. See [the problem and what I propose](https://jesusrlgonzalez.github.io/landing/soluciones/que-camiones-reviso-primero/) or my [products and services](https://jesusrlgonzalez.github.io/landing/productos/) (Spanish).
+**The question.** A workshop cannot check every truck. Which ones go in first?
+
+**The answer: about 45 in every 1,000.** On real Scania data, that list found 359 of the 375 failures and missed 16. It is a test on public data from 2016, not a fleet in operation.
+
+## How I thought about it
+
+1. **What it looked like.** With 375 failures in 16,000 trucks, a model that always says "nothing is wrong" is right 98 times out of 100. And it is useless.
+2. **What stopped me.** Mistakes do not cost the same. Scania published its costs: missing a failure is worth 500, an unnecessary check 10. So the cut-off comes from cost, not from accuracy.
+3. **What I compared it with.** Checking none (187,500) and checking all (156,250). The list costs 11,540, in Scania's units, which are not money.
+4. **What I discarded.** Saying I won. The top three of the original challenge scored 9,920, 10,900 and 11,480: I am in the same range, not above.
+5. **What I would do.** Eight weeks in parallel: the list is produced, but the workshop manager decides as today. Then compare.
+
+In a workshop, data is not what is scarce: slots are. That is why the result is not a score, but a list that fits in the week.
+
+## Against first come, first served
+
+The demo compares two ways of filling the same slots. On a **simulated** fleet, with 30 slots a week over 9 weeks:
+
+| How the workshop is filled | Checks | Failures on the road |
+|---|---:|---:|
+| First come, first served | 270 | 39 |
+| Riskiest first | 260 | 11 |
+
+If your workshop already filters by alert type, the advantage is smaller: 9 failures on the road against 23, with somewhat more checks (306 against 275).
+
+## What your company would need
+
+| You need | Detail |
+|---|---|
+| Alerts | Unit, date, alert type, whether it was checked and whether there was a failure. At least 8 weeks |
+| Costs | One check and one failure on the road |
+| A person | Whoever decides which unit goes to the workshop |
+
+**Does this happen where you work?** [Write to me](https://jesusrlgonzalez.github.io/landing/productos/).
+
+> **Provenance.** Version 2 of a personal project started in October 2026. The history keeps the original dates; the author's details were unified.
+
+---
+
+# Technical detail
 
 [![CI](https://github.com/jesusrlgonzalez/triage-fleet-failures/actions/workflows/ci.yml/badge.svg)](https://github.com/jesusrlgonzalez/triage-fleet-failures/actions/workflows/ci.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -43,7 +82,7 @@ What if an unnecessary workshop check costs more than 10? Only that cost changes
 - **When it stops paying.** The official threshold only costs as much as checking no truck if a check costs about 35 times more (348 per check, on training data).
 - **Workshop capacity** (illustrative): with room for 30 checks per 1,000 trucks the cost rises to 13,130 (22 missed failures); with 20, to 23,300 (45 missed).
 
-## Use it with your fleet's alerts (MVP)
+## Use it with your fleet's alerts
 
 Scania's 170 readings are internal to the manufacturer, so the product is the **method**: choose which alerts deserve a workshop check from their cost, and watch the workload every week. In the [live demo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence), mode **«Tus alertas»** (Spanish):
 

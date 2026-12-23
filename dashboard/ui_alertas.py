@@ -6,6 +6,7 @@ import streamlit as st
 from aps_intel import alert_calibrator as ac
 from aps_intel import alert_intake as ai
 from aps_intel import alert_report as rp
+from aps_intel import arrival as ar
 
 NEGRO, GRIS, AMARILLO, LINEA = "#0E0F11", "#4A4E54", "#FFD21F", "#C9CDD1"
 
@@ -28,7 +29,7 @@ def _examples():
 def _run(content: bytes, name: str, settings: ac.Settings):
     raw = ai.read_table(content, name)
     df, issues = ai.validate(raw)
-    return len(raw), df, issues, ac.analyse(df, settings)
+    return len(raw), df, issues, ac.analyse(df, settings), ar.compare(df, settings)
 
 
 def _rango(lo: float, hi: float) -> str:
@@ -56,6 +57,25 @@ def _load_chart(df, r):
                         legend=alt.Legend(orient="top", title=None)),
         tooltip=["semana:T", "serie:N", "revisiones:Q"])
     return (band + lines).properties(height=280, title="Carga de taller por semana (en amarillo, la banda esperada según las alertas de esa semana)")
+
+
+def _arrival(o, settings):
+    st.markdown("**¿Y si el taller atiende por orden de llegada?**")
+    if not o["ok"]:
+        st.caption(o["motivo"])
+        return
+    ll, ri = o["llegada"], o["riesgo"]
+    st.markdown(_md(f"Con los mismos **{o['lugares']} lugares por semana**, atender por orden de llegada deja **{ll['fallas_en_ruta']} "
+                    f"fallas en ruta** en {o['semanas']} semanas; atender primero lo más riesgoso deja **{ri['fallas_en_ruta']}**. "
+                    f"Diferencia de costo: {rp.mxn(o['ahorro'])} (intervalo {settings.nivel:.0%}: {rp.mxn(o['ahorro_lo'])} a "
+                    f"{rp.mxn(o['ahorro_hi'])}); la regla **{o['veredicto']}**."))
+    st.dataframe(pd.DataFrame({"Cómo se llena el taller": ["Por orden de llegada", "Primero lo más riesgoso"],
+                               "Revisiones": [ll["revisiones"], ri["revisiones"]],
+                               "Fallas en ruta": [ll["fallas_en_ruta"], ri["fallas_en_ruta"]],
+                               "Costo": [ll["costo"], ri["costo"]]}).style.format({"Costo": "${:,.0f}"}), hide_index=True)
+    cupo = "El cupo sale de lo que tu taller revisó en las semanas anteriores. " if o["cupo_supuesto"] else ""
+    st.caption(cupo + "La lista por riesgo se arma con todas las alertas de la semana, y lo que no cabe no pasa a la siguiente. Si tu "
+               "taller ya filtra por tipo de alerta, compárate mejor con «Lo que se hizo».")
 
 
 def render():
@@ -94,7 +114,7 @@ def render():
 
     settings = ac.Settings(costo_revision=float(c_rev), costo_falla=float(c_fal), capacidad_semana=int(cap))
     try:
-        n_raw, df, issues, r = _run(content, name, settings)
+        n_raw, df, issues, r, orden = _run(content, name, settings)
     except ai.DataError as exc:
         st.error(str(exc))
         return
@@ -134,6 +154,7 @@ def render():
                      .style.format({"Costo": "${:,.0f}"}), hide_index=True)
     else:
         st.caption(retro.get("motivo", ""))
+    _arrival(orden, settings)
     st.altair_chart(_load_chart(df, r), use_container_width=True)
 
     st.markdown("#### Semana nueva: lista de esta semana y monitor")

@@ -21,6 +21,7 @@
     "src/aps_intel/alert_intake.py",
     "src/aps_intel/alert_calibrator.py",
     "src/aps_intel/alert_report.py",
+    "src/aps_intel/arrival.py",
     "reports/analysis/oof_scores.csv",
     "reports/analysis/holdout_scored.csv"
   ],

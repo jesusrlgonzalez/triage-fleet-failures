@@ -7,6 +7,8 @@
 > - validación en una flota real;
 > - autorización de uso industrial.
 >
+> **Referencias.** Este expediente se escribió en el repositorio anterior. Las incidencias (#9 a #12), el pull request #8, las ejecuciones, los commits y el paquete `v1.4.0` que cita son de ese repositorio, hoy fuera de uso. Los commits equivalentes están en [`docs/EQUIVALENCIA_COMMITS.md`](../../EQUIVALENCIA_COMMITS.md).
+>
 > Las reservas R1–R5 siguen vigentes. **Aceptación formal del OWNER: emitida el 2026-11-17** (Orden A5, A5-D01). Ver la sección 8.
 
 ## 1. Puertas de aceptación
@@ -19,7 +21,7 @@
 | G3 Integración operativa | PASS | Flujo semanal reproducible con cupo estricto (C3), revisión humana, suspensión y bitácora de cada decisión (C7) |
 | G4 Escenarios y robustez | PASS con reservas | S1–S3 y 48 combinaciones de sensibilidad. Reservas R1 y R2 |
 | G5 Auditoría y expediente | PASS (autoevaluación) | Este expediente y la constancia de la sección 4 |
-| G6 Publicación verificable | PASS | Release [`v1.4.0`](https://github.com/jesusrlgonzalez/triage-fleet-failures/releases/tag/v1.4.0) sobre `dff45b11a2ec4ef91cc1511d4afc17b03f55393e`, con CI verde y ZIP verificado (sección 7). `v1.4.1` es una corrección documental del expediente (sección 7) |
+| G6 Publicación verificable | PASS | Release `v1.4.0` sobre `dff45b11a2ec4ef91cc1511d4afc17b03f55393e`, con CI verde y ZIP verificado (sección 7). `v1.4.1` es una corrección documental del expediente (sección 7) |
 
 ## 2. Criterios
 
@@ -48,10 +50,10 @@ Ninguna reserva está resuelta. Las métricas publicadas no cambian. Seguimiento
 
 | Incidencia | Reserva | Clasificación |
 |---|---|---|
-| [#9](https://github.com/jesusrlgonzalez/triage-fleet-failures/issues/9) Detección incompleta de deriva | R1 | Condición de revisión antes de cualquier piloto empresarial de Nivel B |
-| [#10](https://github.com/jesusrlgonzalez/triage-fleet-failures/issues/10) Utilidad del puntaje no verificada | R2 | Condición de revisión antes de cualquier piloto empresarial de Nivel B |
-| [#11](https://github.com/jesusrlgonzalez/triage-fleet-failures/issues/11) Evaluación externa de escenarios y supuestos | R3, R4, R5 | Mejora metodológica |
-| [#12](https://github.com/jesusrlgonzalez/triage-fleet-failures/issues/12) Criterio de duplicación de alertas | Hallazgo de la conciliación (D1) | Condición de revisión antes de cualquier piloto empresarial de Nivel B: validarlo con la exportación real. Mejora recomendada: usar el id o la hora de la alerta |
+| #9 Detección incompleta de deriva | R1 | Condición de revisión antes de cualquier piloto empresarial de Nivel B |
+| #10 Utilidad del puntaje no verificada | R2 | Condición de revisión antes de cualquier piloto empresarial de Nivel B |
+| #11 Evaluación externa de escenarios y supuestos | R3, R4, R5 | Mejora metodológica |
+| #12 Criterio de duplicación de alertas | Hallazgo de la conciliación (D1) | Condición de revisión antes de cualquier piloto empresarial de Nivel B: validarlo con la exportación real. Mejora recomendada: usar el id o la hora de la alerta |
 
 ## 4. Constancia Interna de Demostración Verificada
 
@@ -71,7 +73,7 @@ Ninguna reserva está resuelta. Las métricas publicadas no cambian. Seguimiento
 | Entorno | Resultado |
 |---|---|
 | Local, Python 3.13 | Suite completa: 68 pasan, 2 omitidas; piloto 8 de 8 |
-| CI (Python 3.13.7), commit `561d5ce` | [Ejecución 43953129953](https://github.com/jesusrlgonzalez/triage-fleet-failures/actions/runs/43953129953): pruebas, tablero e imagen Docker PASS; salidas del piloto regeneradas idénticas |
+| CI (Python 3.13.7), commit `561d5ce` | Ejecución 43953129953: pruebas, tablero e imagen Docker PASS; salidas del piloto regeneradas idénticas |
 
 ## 6. Condiciones para un piloto real (Nivel B)
 
@@ -87,10 +89,10 @@ Ninguna reserva está resuelta. Las métricas publicadas no cambian. Seguimiento
 | Campo | Valor |
 |---|---|
 | Versión del repositorio | `v1.4.0` (P01 `P01-v1.0.0`) |
-| Commit etiquetado | `dff45b11a2ec4ef91cc1511d4afc17b03f55393e`: último de `main` al etiquetar; fusión del PR [#8](https://github.com/jesusrlgonzalez/triage-fleet-failures/pull/8) |
-| CI de ese commit | [Ejecución 43990393602](https://github.com/jesusrlgonzalez/triage-fleet-failures/actions/runs/43990393602): PASS (pruebas, incluido `test_release_bundle.py`, salidas de P01 regeneradas idénticas, tablero e imagen) |
-| Release | <https://github.com/jesusrlgonzalez/triage-fleet-failures/releases/tag/v1.4.0> |
-| Workflow de release | [Ejecución 43990879168](https://github.com/jesusrlgonzalez/triage-fleet-failures/actions/runs/43990879168): PASS |
+| Commit etiquetado | `dff45b11a2ec4ef91cc1511d4afc17b03f55393e`: último de `main` al etiquetar; fusión del PR #8 |
+| CI de ese commit | Ejecución 43990393602: PASS (pruebas, incluido `test_release_bundle.py`, salidas de P01 regeneradas idénticas, tablero e imagen) |
+| Release | `v1.4.0`, en el repositorio anterior |
+| Workflow de release | Ejecución 43990879168: PASS |
 | Paquete | `evidence-v1.4.0.zip`, 50 archivos, SHA-256 `420e4ff4e5c5e73de98ba207929df8a555b123e6fbb68058fce07cb005100c39` |
 | Verificación del ZIP descargado | Contiene todos los elementos obligatorios de P01; los SHA-256 coinciden con `evidence.json`; las 6 salidas se regeneran idénticas solo con el contenido del ZIP |
 

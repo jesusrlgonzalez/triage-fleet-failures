@@ -1,10 +1,49 @@
-# APS failure intelligence: triaje de taller sensible al costo para camiones Scania
+# Triage: ¿qué camiones reviso primero?
 
-*[English](README.md) · Español*
+*[English](README.md) · Español · [Deutsch](README.de.md)*
 
-**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/triage-fleet-failures/)**
+**[Pruébalo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/triage-fleet-failures/)**
 
-> **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/que-camiones-reviso-primero/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
+**La pregunta.** Un taller no puede revisar todos los camiones. ¿Cuáles entran primero?
+
+**La respuesta: unos 45 de cada 1,000.** Con datos reales de Scania, esa lista encontró 359 de las 375 fallas; dejó pasar 16. Es una prueba con datos públicos de 2016, no una flota en operación.
+
+## Cómo lo pensé
+
+1. **Lo que parecía.** Con 375 fallas en 16,000 camiones, un modelo que siempre diga «no pasa nada» acierta 98 de cada 100 veces. Y no sirve para nada.
+2. **Lo que me detuvo.** Los errores no cuestan lo mismo. Scania publicó sus costos: dejar pasar una falla vale 500 y revisar de más, 10. Por eso el corte sale del costo, no del porcentaje de aciertos.
+3. **Contra qué lo comparé.** Contra no revisar ninguno (187,500) y revisar todos (156,250). La lista cuesta 11,540, en las unidades de Scania, que no son dinero.
+4. **Lo que descarté.** Decir que gané. Los tres primeros del reto original obtuvieron 9,920, 10,900 y 11,480: estoy en el mismo rango, no por encima.
+5. **Lo que haría.** Ocho semanas en paralelo: la lista se genera, pero decide el jefe de taller como hoy. Después se comparan.
+
+En un taller, lo escaso no son los datos: son los lugares. Por eso el resultado no es un puntaje, sino una lista que cabe en la semana.
+
+## Frente al orden de llegada
+
+La demo compara dos formas de llenar los mismos lugares. En una flota **simulada**, con 30 lugares por semana durante 9 semanas:
+
+| Cómo se llena el taller | Revisiones | Fallas en ruta |
+|---|---:|---:|
+| Por orden de llegada | 270 | 39 |
+| Primero lo más riesgoso | 260 | 11 |
+
+Si tu taller ya filtra por tipo de alerta, la ventaja es menor: 9 fallas en ruta frente a 23, con algo más de revisiones (306 frente a 275).
+
+## Qué haría falta en tu empresa
+
+| Necesitas | Detalle |
+|---|---|
+| Alertas | Unidad, fecha, tipo de alerta, si se revisó y si había falla. Mínimo 8 semanas |
+| Costos | Una revisión y una falla en ruta |
+| Una persona | Quien decide qué unidad entra al taller |
+
+**¿Esto te pasa en tu trabajo?** [Escríbeme](https://jesusrlgonzalez.github.io/landing/productos/).
+
+> **Procedencia.** Versión 2 de un proyecto propio iniciado en octubre de 2026. El historial conserva las fechas originales; se unificaron los datos del autor.
+
+---
+
+# Detalle técnico
 
 **Pregunta.** ¿Qué camiones deben ir al taller a revisar el sistema de presión de aire (APS), si una falla no detectada cuesta 500 y una revisión innecesaria cuesta 10? Son los costos oficiales que Scania publicó con los datos.
 
@@ -40,7 +79,7 @@
 - **Cuándo deja de convenir.** El umbral oficial solo costaría lo mismo que no revisar ningún camión si una revisión costara unas 35 veces más (348 por revisión, en datos de entrenamiento).
 - **Capacidad de taller** (supuesto ilustrativo): con espacio para 30 revisiones por cada 1,000 camiones, el costo sube a 13,130 (22 fallas no detectadas); con 20, a 23,300 (45).
 
-## Úsalo con las alertas de tu flota (MVP)
+## Úsalo con las alertas de tu flota
 
 Las 170 lecturas de Scania son internas del fabricante; el producto es el **método**: decidir por costo qué alertas merecen revisión en taller y vigilar la carga cada semana. En la [demo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence), modo **«Tus alertas»**:
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APS failure triage | Jesús R. L. González</title>
 <meta name="description" content="In IDA 2016 challenge cost units, a missed air-pressure-system failure costs 500 and an unnecessary check costs 10. The model turns 170 anonymous truck readings into a check / no-check rule tuned to those costs.">
-<meta property="og:title" content="Which Scania trucks should go to the workshop?">
+<meta property="og:title" content="Which trucks do I check first?">
 <meta property="og:description" content="−94 % official cost against no triage, in IDA 2016 challenge cost units (not currency)">
 <meta property="og:image" content="https://jesusrlgonzalez.github.io/triage-fleet-failures/figures/cost_vs_threshold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
 /* Señal de campo: tokens del archivo de Figma «Predix · MVP 3», propuesta B */
 :root{--blanco:#FFFFFF;--negro-senal:#0E0F11;--amarillo-vial:#FFD21F;--agotado:#D7261E;--a-favor:#1F7A3D;--gris-texto:#4A4E54;--linea:#C9CDD1;--fondo:#F6F7F5;--salida:cubic-bezier(.2,.8,.2,1);color-scheme:light}
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--blanco);color:var(--negro-senal);font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55;font-variant-numeric:tabular-nums}
 a{color:var(--negro-senal);text-underline-offset:.18em;text-decoration-thickness:1.5px}
@@ -68,7 +69,7 @@ footer a{font-weight:600}
 <main>
 <div class="hero">
 <div>
-<h1>Which Scania trucks should go to the workshop?</h1>
+<h1>Which trucks do I check first?</h1>
 <p class="lead">In IDA 2016 challenge cost units, a missed air-pressure-system failure costs 500 and an unnecessary check costs 10. The model turns 170 anonymous truck readings into a check / no-check rule tuned to those costs.</p>
 <div class="actions"><a class="btn primary" href="https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence">Open the live demo</a><a class="btn secondary" href="https://github.com/jesusrlgonzalez/triage-fleet-failures">Read the code</a></div>
 </div>

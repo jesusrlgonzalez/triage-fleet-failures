@@ -4,7 +4,12 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### Changed
+- Repository renamed to `triage-fleet-failures`. The READMEs open with the question, the answer and how it was reached; a short German README was added. The Scania results and the P01 evidence are unchanged.
+- `docs/pilots/P01/04_dictamen.md` states that the issues, runs and package it cites belong to the previous repository.
+
 ### Added
+- `aps_intel.arrival` and a section in «Tus alertas»: with the same weekly workshop slots, compares first come, first served with riskiest first on the last weeks, with a bootstrap interval. The rule is chosen only on earlier weeks.
 - `aps_intel.sensitivity`: decision sensitivity to the cost of an unnecessary check (×0.8 to ×3, miss cost fixed). Thresholds and the best policy are chosen only on training out-of-fold scores; the consumed test set only reports consequences. Compares no triage, check every truck, the fixed official threshold and the re-chosen one, with 95 % bootstrap intervals and illustrative workshop capacities. Report in `reports/sensitivity/sensitivity.json`.
 - Tests that fail if a threshold or the best policy is chosen on the test set, or if results are labelled as currency.
 
