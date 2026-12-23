@@ -14,7 +14,7 @@ readme = "README.md"
 dynamic = ["dependencies"]
 
 [project.urls]
-Repository = "https://github.com/jesusrlgonzalez/aps-failure-intelligence"
+Repository = "https://github.com/jesusrlgonzalez/triage-fleet-failures"
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}

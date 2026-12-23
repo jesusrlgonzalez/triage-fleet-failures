@@ -2,7 +2,7 @@
 
 *[English](README.md) · Español*
 
-**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/aps-failure-intelligence/)**
+**[Demo en vivo](https://huggingface.co/spaces/JesusRLGonzalez/aps-failure-intelligence)** | **[Página del proyecto](https://jesusrlgonzalez.github.io/triage-fleet-failures/)**
 
 > **¿Tienes este problema?** Este repositorio es una muestra abierta del método. Mira [el problema y lo que propongo](https://jesusrlgonzalez.github.io/landing/soluciones/que-camiones-reviso-primero/) o mis [productos y servicios](https://jesusrlgonzalez.github.io/landing/productos/).
 
