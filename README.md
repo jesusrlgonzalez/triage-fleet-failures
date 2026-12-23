@@ -6,15 +6,17 @@
 
 **The question.** A workshop cannot check every truck. Which ones go in first?
 
-**The answer: about 45 in every 1,000.** On real Scania data, that list found 359 of the 375 failures and missed 16. It is a test on public data from 2016, not a fleet in operation.
+**The answer: about 45 in every 1,000.** On real Scania data, that list found 359 of the 375 air-system failures and missed 16. It is a test on public data from 2016, not a fleet in operation.
 
 ## How I thought about it
 
-1. **What it looked like.** With 375 failures in 16,000 trucks, a model that always says "nothing is wrong" is right 98 times out of 100. And it is useless.
+1. **What it looked like.** With 375 air-system failures in 16,000 trucks, a model that always says "it is not the air system" is right 98 times out of 100. And it is useless.
 2. **What stopped me.** Mistakes do not cost the same. Scania published its costs: missing a failure is worth 500, an unnecessary check 10. So the cut-off comes from cost, not from accuracy.
 3. **What I compared it with.** Checking none (187,500) and checking all (156,250). The list costs 11,540, in Scania's units, which are not money.
 4. **What I discarded.** Saying I won. The top three of the original challenge scored 9,920, 10,900 and 11,480: I am in the same range, not above.
 5. **What I would do.** Eight weeks in parallel: the list is produced, but the workshop manager decides as today. Then compare.
+
+I trained for four years at a German metalworking plant that built containers for storing hydrogen and hydrocarbons. With parts like those, letting a defect through does not cost the same as checking once too often. That is where my way of ordering this problem comes from: not by arrival, but by what a mistake costs.
 
 In a workshop, data is not what is scarce: slots are. That is why the result is not a score, but a list that fits in the week.
 

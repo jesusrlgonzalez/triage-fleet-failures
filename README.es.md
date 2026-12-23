@@ -6,15 +6,17 @@
 
 **La pregunta.** Un taller no puede revisar todos los camiones. ¿Cuáles entran primero?
 
-**La respuesta: unos 45 de cada 1,000.** Con datos reales de Scania, esa lista encontró 359 de las 375 fallas; dejó pasar 16. Es una prueba con datos públicos de 2016, no una flota en operación.
+**La respuesta: unos 45 de cada 1,000.** Con datos reales de Scania, esa lista encontró 359 de las 375 fallas del sistema de aire; dejó pasar 16. Es una prueba con datos públicos de 2016, no una flota en operación.
 
 ## Cómo lo pensé
 
-1. **Lo que parecía.** Con 375 fallas en 16,000 camiones, un modelo que siempre diga «no pasa nada» acierta 98 de cada 100 veces. Y no sirve para nada.
+1. **Lo que parecía.** Con 375 fallas del sistema de aire en 16,000 camiones, un modelo que siempre diga «no es el sistema de aire» acierta 98 de cada 100 veces. Y no sirve para nada.
 2. **Lo que me detuvo.** Los errores no cuestan lo mismo. Scania publicó sus costos: dejar pasar una falla vale 500 y revisar de más, 10. Por eso el corte sale del costo, no del porcentaje de aciertos.
 3. **Contra qué lo comparé.** Contra no revisar ninguno (187,500) y revisar todos (156,250). La lista cuesta 11,540, en las unidades de Scania, que no son dinero.
 4. **Lo que descarté.** Decir que gané. Los tres primeros del reto original obtuvieron 9,920, 10,900 y 11,480: estoy en el mismo rango, no por encima.
 5. **Lo que haría.** Ocho semanas en paralelo: la lista se genera, pero decide el jefe de taller como hoy. Después se comparan.
+
+Me formé cuatro años en una planta metalmecánica alemana que fabricaba contenedores para almacenar hidrógeno e hidrocarburos. En piezas así, dejar pasar un defecto no cuesta lo mismo que revisar de más. De ahí viene mi forma de ordenar este problema: no por llegada, sino por lo que cuesta equivocarse.
 
 En un taller, lo escaso no son los datos: son los lugares. Por eso el resultado no es un puntaje, sino una lista que cabe en la semana.
 
