@@ -10,6 +10,8 @@
 
 **Was mich gestoppt hat.** Fehler kosten nicht gleich viel. Nach Scania zählt ein übersehener Ausfall 500, eine unnötige Prüfung 10. Deshalb richtet sich die Grenze nach den Kosten und nicht nach der Trefferquote.
 
+**Woher das kommt.** Ich habe vier Jahre in einem deutschen Metallbaubetrieb gelernt, der Behälter für die Speicherung von Wasserstoff und Kohlenwasserstoffen herstellte. Bei solchen Teilen kostet ein übersehener Fehler nicht dasselbe wie eine Prüfung zu viel. Deshalb ordne ich nicht nach Ankunft, sondern danach, was ein Irrtum kostet.
+
 **Nächster Schritt.** Acht Wochen parallel: Die Liste wird erstellt, aber die Werkstattleitung entscheidet wie bisher. Danach wird verglichen.
 
 **Kontakt:** [Produkte und Dienstleistungen](https://jesusrlgonzalez.github.io/landing/productos/) (Spanisch)
